@@ -1,27 +1,29 @@
-# LinkMetrics v2.0
+# LinkMetrics V2.0
 
-AI-assisted Python learning project for Ismatullayev Kamronbek.
+Ismatullayev Kamronbek uchun sun’iy intellekt yordamida tayyorlangan o‘quv loyihasi.
 
-URL shortener with custom aliases, SQLite persistence, redirect tracking and daily click reports. Local demonstration only; public deployment would require authentication, rate limits and abuse controls.
+## Loyiha haqida
 
-## Setup
+Havolalarni qisqartirish, maxsus nom belgilash va kunlik bosishlar statistikasini yig‘ish.
+
+## Ishga tushirish
+
 Python 3.10+.
+
 ```bash
 pip install -r requirements.txt
 uvicorn api_v2:app --reload
 ```
-Visit http://127.0.0.1:8000/docs.
 
-## Endpoints
-- POST /links with url and optional alias
-- GET /r/{alias} redirects and records clicks
-- GET /links/{alias}/stats returns daily and total clicks
+## Foydalanish
+POST /links, GET /r/{alias}, GET /links/{alias}/stats. Ommaviy serverga chiqarishdan oldin himoya qo‘shish kerak.
 
-## Architecture
-- link_validation.py: URL and alias validation
-- link_storage.py: SQLite tables and statistics
-- link_service.py: alias generation and creation
-- api_v2.py: FastAPI endpoints
-- test_links_v2.py: offline tests
+## Fayllar tuzilishi
+link_validation.py — havolalarni tekshirish; link_storage.py — baza; link_service.py — qisqa nomlar; api_v2.py — API.
 
-Original main.py remains available. Run tests with python -m unittest discover -v.
+## Sinov
+```bash
+python -m unittest discover -v
+```
+
+Avvalgi versiya fayllari saqlangan.
